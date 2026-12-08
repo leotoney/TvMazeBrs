@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ShowRow - a RowList of show posters, used by the Search screen.
+
+    RowList content is root -> rows -> items; each item ContentNode is passed
+    to a ShowCard through its `itemContent` field. Screens may override
+    itemSize (row width) after creation; the poster geometry stays fixed.
+-->
+<component name="ShowRow" extends="RowList">
+    <script type="text/brightscript">
+    <![CDATA[
+    sub init()
+        m.top.itemComponentName = "ShowCard"
+        m.top.numRows = 3 ' at most 3 rows on screen; fewer if there is less content
+        ' itemSize = [row width, row height]; rowItemSize = [card w, h].
+        ' The card (ShowCard.xml) must fit entirely inside rowItemSize: the
+        ' RowList clips whatever an item draws outside it. The card includes a
+        ' 6px margin around the poster for its own focus ring.
+        m.top.itemSize = [1360, 300]
+        m.top.rowItemSize = [[172, 300]]
+        m.top.rowItemSpacing = [[14, 0]]
+        m.top.itemSpacing = [0, 40]
+
+        m.top.showRowLabel = [true]
+        m.top.rowLabelOffset = [[0, 8]]
+        m.top.rowLabelColor = "0x8A93A6FF"
+        ' A Font node so the row label can use a custom size (fixed-size
+        ' system font names ignore size).
+        rowFont = CreateObject("roSGNode", "Font")
+        rowFont.uri = "font:BoldSystemFontFile"
+        rowFont.size = 22
+        m.top.rowLabelFont = rowFont
+
+        ' floatingFocus moves the highlight across the row and does NOT wrap,
+        ' so Left on the first poster (and Up on the first row) is passed up to the screen, which uses
+        ' it to move focus back to the keyboard.
+        m.top.rowFocusAnimationStyle = "floatingFocus"
+        m.top.vertFocusAnimationStyle = "floatingFocus"
+
+        ' The built-in focus bitmap would frame the whole card (text included),
+        ' so it is turned off and ShowCard draws a ring around its poster.
+        m.top.drawFocusFeedback = false
+    end sub
+    ]]>
+    </script>
+</component>

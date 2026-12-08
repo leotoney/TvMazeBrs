@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NavigationController - the app's screen stack.
+
+    Creates screens by component name, shows only the top one, keeps the
+    screens underneath alive (hidden) so their state survives, restores focus
+    when a screen is uncovered, and handles the Back key for the whole app.
+
+    Calling it (from the scene):
+        home = nav.callFunc("pushScreen", { screen: "HomeScreen", params: {} })
+        nav.callFunc("popScreen")
+        nav.callFunc("replaceScreen", { screen: "OtherScreen" })
+
+    Calling it (from a screen) - set the screen's own navigationRequest field;
+    the controller observes it:
+        m.top.navigationRequest = { action: "push", screen: "SearchScreen", params: {} }
+        m.top.navigationRequest = { action: "pop" }
+        m.top.navigationRequest = { action: "replace", screen: "OtherScreen" }
+
+    Screen contract - every screen component must declare:
+        <field id="navigationRequest" type="assocarray" alwaysNotify="true" />
+        <function name="onScreenShown" />   ' (event) event = { reason: "push" | "resume", params }
+        <function name="onScreenHidden" />  ' (event) event = { reason: "covered" | "removed" }
+    onScreenShown must set focus inside the screen.
+
+    Back key: a screen that wants Back for itself (e.g. to move focus inside
+    the screen) consumes it in its own onKeyEvent. Unconsumed Back reaches
+    this component and pops the stack; on the last screen it is left
+    unhandled, so the scene closes and the channel exits.
+-->
+<component name="NavigationController" extends="Group">
+    <interface>
+        <!-- Read-only state, observable by the scene. -->
+        <field id="currentScreen" type="node" />
+        <field id="stackSize" type="integer" value="0" />
+
+        <function name="pushScreen" />
+        <function name="popScreen" />
+        <function name="replaceScreen" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/navigation/NavigationController/NavigationController.brs" />
+</component>

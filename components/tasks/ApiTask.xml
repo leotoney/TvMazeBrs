@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ApiTask - background HTTP + JSON worker for the TVMaze API.
+
+    A Task node runs its functionName on its own thread, so roUrlTransfer
+    can block there without freezing the UI. Usage from a screen:
+
+        task = CreateObject("roSGNode", "ApiTask")
+        task.ObserveField("response", "onResponse")
+        task.request = { type: "shows", page: 0 }      ' or { type: "search", query: "..." }
+                                                       ' or { type: "series", showId: "82" }
+                                                       ' or { type: "episodes", seasonId: "307" }
+        task.control = "RUN"
+
+    `response` is always an associative array:
+        { type, ok (Boolean), status (Integer HTTP code, 0 on network error),
+          error (String), shows (Array of normalised show AAs), page / query / requestId }
+    A "series" response also has:
+        show    - normalised show plus mediaType, summary (plain text), status, posterLargeUrl
+        seasons - [{ id, number, name, episodeCount, startYear, endYear }], may be empty
+    An "episodes" response also has seasonId and:
+        episodes - [{ id, mediaType: "episode", season, number, title, airdate,
+                      runtime, summary (plain text), imageUrl }], may be empty
+-->
+<component name="ApiTask" extends="Task">
+    <interface>
+        <field id="request" type="assocarray" />
+        <field id="response" type="assocarray" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/tasks/ApiTask.brs" />
+</component>

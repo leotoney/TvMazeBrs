@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    MainScene - root Scene.
+
+    Owns the NavigationController and opens the first screen through it. All
+    screen creation, switching, focus restoring and Back handling live in
+    components/navigation/NavigationController.
+-->
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+
+    <children>
+        <NavigationController id="navigation" />
+    </children>
+</component>

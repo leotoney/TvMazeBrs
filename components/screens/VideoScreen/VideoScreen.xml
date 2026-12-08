@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    VideoScreen - full-screen player for one episode.
+
+    TVMaze has no video, so every episode plays the same sample MP4
+    (DemoStreamUrl in VideoScreen.brs). Swap that for real stream URLs later.
+
+    Screen contract (see NavigationController.xml):
+      navigationRequest - { action: "pop" } when playback finishes
+      onScreenShown()   - "push" with params { episodeId, title, seriesTitle, details }:
+                          starts playback and gives the Video node focus
+      onScreenHidden()  - "removed": stops playback
+    The Video node handles play/pause, rewind, fast-forward and OK (its
+    built-in trickplay bar). Back is not consumed: the NavigationController
+    removes this screen and returns to the series page.
+-->
+<component name="VideoScreen" extends="Group">
+    <interface>
+        <field id="navigationRequest" type="assocarray" alwaysNotify="true" />
+        <function name="onScreenShown" />
+        <function name="onScreenHidden" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/screens/VideoScreen/VideoScreen.brs" />
+
+    <children>
+        <Rectangle id="background" width="1920" height="1080" color="0x000000FF" />
+        <Video id="video" width="1920" height="1080" />
+        <Label id="errorLabel"
+            translation="[160,440]"
+            width="1600"
+            height="200"
+            horizAlign="center"
+            vertAlign="center"
+            wrap="true"
+            font="font:MediumSystemFont"
+            color="0xC9CED8FF"
+            visible="false" />
+    </children>
+</component>

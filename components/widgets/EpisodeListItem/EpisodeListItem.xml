@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    EpisodeListItem - MarkupList item component for one episode.
+
+    MarkupList sets these interface fields on every item it renders:
+      itemContent  - the episode ContentNode: title, HDPosterUrl,
+                     ShortDescriptionLine1 (details line), Description (summary)
+      focusPercent - 0..1, how focused this item is
+
+    Layout (860 x 160, = the list's itemSize):
+      [12,8]   256x144 thumbnail (16:9, TVMaze episode stills are 250x140)
+      [292,18] title, [292,54] details, [292,86] description (2 lines max), 552 wide
+-->
+<component name="EpisodeListItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onItemContentChanged" />
+        <field id="focusPercent" type="float" onChange="updateFocus" />
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/EpisodeListItem/EpisodeListItem.brs" />
+
+    <children>
+        <Rectangle id="frame" translation="[12,8]" width="256" height="144" color="0x1C2230FF" />
+        <Label id="noImage"
+            translation="[12,8]"
+            width="256"
+            height="144"
+            horizAlign="center"
+            vertAlign="center"
+            text="No image"
+            color="0x6B7385FF"
+            visible="false">
+            <Font role="font" uri="font:SystemFontFile" size="18" />
+        </Label>
+        <Poster id="thumbnail"
+            translation="[12,8]"
+            width="256"
+            height="144"
+            loadWidth="256"
+            loadHeight="144"
+            loadDisplayMode="scaleToZoom" />
+
+        <Label id="title" translation="[292,18]" width="552" height="32" color="0xC9CED8FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="24" />
+        </Label>
+        <Label id="details" translation="[292,54]" width="552" height="26" color="0xFFB020FF">
+            <Font role="font" uri="font:SystemFontFile" size="19" />
+        </Label>
+        <Label id="description"
+            translation="[292,86]"
+            width="552"
+            height="52"
+            wrap="true"
+            maxLines="2"
+            color="0x8A93A6FF">
+            <Font role="font" uri="font:SystemFontFile" size="19" />
+        </Label>
+    </children>
+</component>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    HomeScreen - genre MarkupList on the left, one RowList row per genre on
+    the right.
+
+    The genre list is Search, All Shows, then one entry per genre row, in the
+    rows' A-Z order. OK on a genre jumps to its row; OK on All Shows jumps to
+    the first row; OK on Search opens Search. The amber bar marks the entry
+    last selected with OK; scrolling the rows does not move it.
+
+    Each row's heading is the genre name. Its cards use the style that
+    GenreCardStyle() (utils/CardStyles.brs) picks for that genre: "large"
+    for Children, Family and Fantasy, "default" for the rest.
+
+    Screen contract (see NavigationController.xml):
+      navigationRequest - OK on Search: { action: "push", screen: "SearchScreen" },
+                          OK on a poster: { action: "push", screen: "SeriesScreen", params }
+      onScreenShown()   - on first show and when a covering screen closes: restores focus
+      onScreenHidden()  - covered by another screen (state is kept, nothing to do)
+    Also:
+      contentReady      - set once the first page of shows is on screen
+-->
+<component name="HomeScreen" extends="Group">
+    <interface>
+        <field id="navigationRequest" type="assocarray" alwaysNotify="true" />
+        <field id="contentReady" type="boolean" value="false" />
+        <function name="onScreenShown" />
+        <function name="onScreenHidden" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/screens/HomeScreen/HomeScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/ShowUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/CardStyles.brs" />
+
+    <children>
+        <!-- Left panel: brand + genre navigation -->
+        <Rectangle id="navPanel" width="460" height="1080" color="0x121722FF" />
+        <Label id="brand" translation="[60,40]" text="TVMaze" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="brandSub" translation="[60,96]" text="Explorer" color="0x8A93A6FF">
+            <Font role="font" uri="font:SystemFontFile" size="22" />
+        </Label>
+        <GenreList id="genreList" translation="[60,180]" />
+
+        <!-- Right panel: genre rows, 1360 wide (x 520-1880). Per-row sizes
+             (rowHeights, rowItemSize, rowItemSpacing) are set by
+             HomeScreen.brs from each row's card style. -->
+        <RowList id="rows"
+            translation="[520,50]"
+            itemComponentName="ShowCard"
+            itemSize="[1360,300]"
+            itemSpacing="[0,56]"
+            numRows="4"
+            showRowLabel="[true]"
+            rowLabelOffset="[[0,10]]"
+            rowLabelColor="0xFFFFFFFF"
+            rowFocusAnimationStyle="floatingFocus"
+            vertFocusAnimationStyle="fixedFocus"
+            drawFocusFeedback="false" />
+
+        <Label id="statusLabel"
+            translation="[520,420]"
+            width="1340"
+            height="200"
+            horizAlign="center"
+            vertAlign="center"
+            wrap="true"
+            font="font:MediumSystemFont"
+            color="0xC9CED8FF"
+            visible="false" />
+    </children>
+</component>

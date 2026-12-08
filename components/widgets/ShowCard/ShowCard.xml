@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ShowCard - RowList item component: poster, title and rating.
+
+    RowList sets these fields on each rendered card:
+      itemContent     - the item ContentNode
+      focusPercent    - 0..1, how focused this card is within its row
+      rowFocusPercent - 0..1, how focused this card's row is
+      rowListHasFocus - true while the RowList itself has focus
+
+    Size depends on itemContent.cardStyle (see utils/CardStyles.brs); items
+    without one use "default". The row's rowItemSize must match the style's
+    cardSize, because the RowList clips anything drawn outside it.
+    "default" layout (172 x 300):
+      [0,0]   172x237 focus ring (9-patch), visible only when focused
+      [6,6]   160x225 poster (TVMaze 210x295 ratio)
+      [6,244] title, [6,272] rating
+    Other styles scale the same layout from their posterSize and font sizes.
+    The positions in <children> below are the default ones; applyStyle()
+    sets them for every style.
+
+    Fonts: the "font:SmallSystemFont"-style names are fixed sizes (~36px at
+    FHD, too large for captions). font:SystemFontFile / BoldSystemFontFile
+    are the same typeface but honour a custom `size`.
+-->
+<component name="ShowCard" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onItemContentChanged" />
+        <field id="focusPercent" type="float" onChange="updateFocus" />
+        <field id="rowFocusPercent" type="float" onChange="updateFocus" />
+        <field id="rowListHasFocus" type="boolean" onChange="updateFocus" />
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/ShowCard/ShowCard.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/CardStyles.brs" />
+
+    <children>
+        <Rectangle id="frame" translation="[6,6]" width="160" height="225" color="0x1C2230FF" />
+        <!-- loading/failedBitmapUri cover slow and broken image URLs.
+             loadWidth/loadHeight decode the image at display size to save memory. -->
+        <Poster id="poster"
+            translation="[6,6]"
+            width="160"
+            height="225"
+            loadWidth="160"
+            loadHeight="225"
+            loadDisplayMode="scaleToZoom"
+            loadingBitmapUri="pkg:/images/placeholder.png"
+            failedBitmapUri="pkg:/images/placeholder.png" />
+        <!-- Focus ring: drawn after the poster so it sits on top of its edge. -->
+        <Poster id="focusRing"
+            width="172"
+            height="237"
+            uri="pkg:/images/focus_ring.9.png"
+            opacity="0" />
+        <Label id="title"
+            translation="[6,244]"
+            width="160"
+            height="28"
+            color="0xC9CED8FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="20" />
+        </Label>
+        <Label id="rating"
+            translation="[6,272]"
+            width="160"
+            height="24"
+            color="0xFFB020FF">
+            <Font role="font" uri="font:SystemFontFile" size="18" />
+        </Label>
+    </children>
+</component>

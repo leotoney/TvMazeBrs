@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    GenreListItem - MarkupList item component for one genre row.
+
+    MarkupList sets these interface fields on every item it renders:
+      itemContent  - the ContentNode for this row (title, isActive, itemKind)
+    Rows with itemKind "action" (Search) show an icon before the label.
+      focusPercent - 0..1, how focused this item is (animates with the focus)
+-->
+<component name="GenreListItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onItemContentChanged" />
+        <field id="focusPercent" type="float" onChange="updateAppearance" />
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/GenreListItem/GenreListItem.brs" />
+
+    <children>
+        <!-- Amber bar marking the genre whose shows are currently displayed. -->
+        <Rectangle id="activeBar" translation="[8,14]" width="6" height="36" color="0xFFB020FF" visible="false" />
+        <!-- White icon, tinted with blendColor to match the label colour. -->
+        <Poster id="icon"
+            translation="[32,14]"
+            width="36"
+            height="36"
+            uri="pkg:/images/search_icon.png"
+            visible="false" />
+        <Label id="label"
+            translation="[32,0]"
+            width="330"
+            height="64"
+            vertAlign="center"
+            font="font:MediumSystemFont"
+            color="0xC9CED8FF" />
+    </children>
+</component>

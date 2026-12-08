@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SearchScreen - on-screen keyboard on the left, results RowList on the right.
+
+    Screen contract (see NavigationController.xml):
+      navigationRequest - set to open a selected result: { action: "push", screen: "SeriesScreen", params }
+      onScreenShown()   - "push": gives the keyboard focus; "resume" (back from a series): focuses the results
+      onScreenHidden()  - stops the pending debounced search
+    Back is not consumed here: it reaches the NavigationController, which
+    removes this screen and returns to Home.
+-->
+<component name="SearchScreen" extends="Group">
+    <interface>
+        <field id="navigationRequest" type="assocarray" alwaysNotify="true" />
+        <function name="onScreenShown" />
+        <function name="onScreenHidden" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/screens/SearchScreen/SearchScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/ShowUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/CardStyles.brs" />
+
+    <children>
+        <!-- Left panel: keyboard -->
+        <Label id="heading" translation="[70,40]" text="Search" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="hint" translation="[70,96]" width="500" text="Type a show name  ·  Back returns home" color="0x8A93A6FF">
+            <Font role="font" uri="font:SystemFontFile" size="22" />
+        </Label>
+        <!-- MiniKeyboard includes its own text box and accepts text from the
+             Roku mobile app keyboard as well as the remote. -->
+        <MiniKeyboard id="keyboard" translation="[60,200]" />
+
+        <!-- Right panel: results -->
+        <Label id="resultsTitle" translation="[660,40]" width="1200" text="Results" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="resultsSubtitle" translation="[660,96]" width="1200" color="0x8A93A6FF">
+            <Font role="font" uri="font:SystemFontFile" size="22" />
+        </Label>
+        <ShowRow id="results" translation="[660,170]" />
+        <Label id="statusLabel"
+            translation="[660,420]"
+            width="1200"
+            height="200"
+            horizAlign="center"
+            vertAlign="center"
+            wrap="true"
+            font="font:MediumSystemFont"
+            color="0xC9CED8FF" />
+
+        <!-- Debounce: search 600 ms after the viewer stops typing. -->
+        <Timer id="debounce" duration="0.6" repeat="false" />
+    </children>
+</component>

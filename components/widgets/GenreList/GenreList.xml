@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    GenreList - the left-hand genre navigation.
+
+    Extends the built-in MarkupList so its look is configured in one place.
+    MarkupList renders one instance of `itemComponentName` per visible row and
+    feeds each its ContentNode through the item's `itemContent` field.
+    Inherited fields cannot be set as attributes on <component>, so they are
+    set in init().
+-->
+<component name="GenreList" extends="MarkupList">
+    <script type="text/brightscript">
+    <![CDATA[
+    sub init()
+        m.top.itemComponentName = "GenreListItem"
+        m.top.itemSize = [380, 64]
+        m.top.itemSpacing = [0, 8]
+        m.top.numRows = 11
+        ' floatingFocus: the highlight moves and the list only scrolls at the
+        ' edges. Up on the first item is not consumed by the list.
+        m.top.vertFocusAnimationStyle = "floatingFocus"
+
+        ' Focus indicator: a white rounded "pill" 9-patch tinted blue while the
+        ' list has focus, and dark grey (the "footprint") when focus moved to
+        ' the shows, so the viewer still sees where they were.
+        m.top.drawFocusFeedback = true
+        m.top.drawFocusFeedbackOnTop = false
+        m.top.focusBitmapUri = "pkg:/images/focus_pill.9.png"
+        m.top.focusBitmapBlendColor = "0x2F6BFFFF"
+        m.top.focusFootprintBitmapUri = "pkg:/images/focus_pill.9.png"
+        m.top.focusFootprintBlendColor = "0x262C3AFF"
+    end sub
+    ]]>
+    </script>
+</component>

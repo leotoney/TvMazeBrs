@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SeriesScreen - one series: details on top, seasons and episodes below.
+
+    Screen contract (see NavigationController.xml):
+      navigationRequest - OK on an episode: { action: "push", screen: "VideoScreen", params }
+      onScreenShown()   - "push" with params { showId, title, posterUrl }:
+                          shows the title and poster at once, then loads the
+                          details and seasons with ApiTask { type: "series" }
+      onScreenHidden()  - "removed": drops pending requests
+    Back on the episode list returns to the season list. Back on the season
+    list is not consumed: the NavigationController removes this screen.
+
+    Layout (FHD), split into halves at x 960:
+      left    [80,60]   220x309 thumbnail; title, details (2 lines), summary
+                        (3 lines) beside it at x 330, 590 wide (ends x 920)
+              [80,470]  season LabelList, 560 wide, 7 rows of 64 + 8 gap (ends y 966)
+      right   [1000,60] episode heading
+              [1000,110] episode MarkupList, rows of 860x160 + 24 gap, 5 visible (ends y 1006)
+-->
+<component name="SeriesScreen" extends="Group">
+    <interface>
+        <field id="navigationRequest" type="assocarray" alwaysNotify="true" />
+        <function name="onScreenShown" />
+        <function name="onScreenHidden" />
+    </interface>
+
+    <script type="text/brightscript" uri="pkg:/components/screens/SeriesScreen/SeriesScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/ShowUtils.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/CardStyles.brs" />
+
+    <children>
+        <!-- Left half, top: thumbnail and details -->
+        <Rectangle id="posterFrame" translation="[80,60]" width="220" height="309" color="0x1C2230FF" />
+        <Poster id="poster"
+            translation="[80,60]"
+            width="220"
+            height="309"
+            loadWidth="220"
+            loadHeight="309"
+            loadDisplayMode="scaleToZoom"
+            loadingBitmapUri="pkg:/images/placeholder.png"
+            failedBitmapUri="pkg:/images/placeholder.png" />
+
+        <!-- A long title is cut off with an ellipsis on one line. -->
+        <Label id="title" translation="[330,56]" width="590" height="60" color="0xFFFFFFFF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="40" />
+        </Label>
+        <Label id="details" translation="[330,124]" width="590" wrap="true" maxLines="2" color="0xFFB020FF">
+            <Font role="font" uri="font:SystemFontFile" size="22" />
+        </Label>
+        <Label id="summary"
+            translation="[330,200]"
+            width="590"
+            height="100"
+            wrap="true"
+            maxLines="3"
+            lineSpacing="4"
+            color="0xC9CED8FF">
+            <Font role="font" uri="font:SystemFontFile" size="22" />
+        </Label>
+
+        <!-- Left half, bottom: seasons -->
+        <Label id="seasonsHeading" translation="[80,420]" width="560" text="Seasons" color="0x8A93A6FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+        </Label>
+        <!-- The footprint keeps the chosen season marked while the episode
+             list has focus. -->
+        <LabelList id="seasonList"
+            translation="[80,470]"
+            itemSize="[560,64]"
+            itemSpacing="[0,8]"
+            numRows="7"
+            vertFocusAnimationStyle="floatingFocus"
+            focusBitmapUri="pkg:/images/focus_pill.9.png"
+            focusBitmapBlendColor="0x2F6BFFFF"
+            focusFootprintBitmapUri="pkg:/images/focus_pill.9.png"
+            focusFootprintBlendColor="0x262C3AFF"
+            color="0xC9CED8FF"
+            focusedColor="0xFFFFFFFF"
+            visible="false">
+            <Font role="font" uri="font:SystemFontFile" size="26" />
+            <Font role="focusedFont" uri="font:BoldSystemFontFile" size="26" />
+        </LabelList>
+        <Label id="statusLabel"
+            translation="[80,470]"
+            width="800"
+            wrap="true"
+            font="font:MediumSystemFont"
+            color="0xC9CED8FF"
+            visible="false" />
+
+        <!-- Right half: episodes of the focused season, from the top -->
+        <Label id="episodesHeading" translation="[1000,60]" width="860" color="0x8A93A6FF">
+            <Font role="font" uri="font:BoldSystemFontFile" size="26" />
+        </Label>
+        <MarkupList id="episodeList"
+            translation="[1000,110]"
+            itemComponentName="EpisodeListItem"
+            itemSize="[860,160]"
+            itemSpacing="[0,24]"
+            numRows="5"
+            vertFocusAnimationStyle="floatingFocus"
+            drawFocusFeedback="true"
+            drawFocusFeedbackOnTop="false"
+            focusBitmapUri="pkg:/images/focus_pill.9.png"
+            focusBitmapBlendColor="0x2F6BFFFF"
+            focusFootprintBitmapUri="pkg:/images/focus_pill.9.png"
+            focusFootprintBlendColor="0x00000000" />
+        <Label id="episodeStatus"
+            translation="[1000,110]"
+            width="860"
+            wrap="true"
+            font="font:MediumSystemFont"
+            color="0xC9CED8FF"
+            visible="false" />
+
+        <!-- Waits for the viewer to settle on a season before requesting it. -->
+        <Timer id="seasonDebounce" duration="0.35" repeat="false" />
+    </children>
+</component>
