@@ -5,7 +5,7 @@
 
 sub init()
     m.top.backgroundUri = ""
-    m.top.backgroundColor = "0x0B0E14FF"
+    m.top.backgroundColor = Theme().bgScreen
 
     m.navigation = m.top.FindNode("navigation")
 

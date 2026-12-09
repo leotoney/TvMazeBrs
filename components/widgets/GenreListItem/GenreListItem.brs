@@ -5,6 +5,9 @@ sub init()
     m.activeBar = m.top.FindNode("activeBar")
     m.icon = m.top.FindNode("icon")
     m.content = invalid
+    m.theme = Theme() ' cached: updateAppearance runs on every focus change
+    m.activeBar.color = m.theme.accentMeta
+    m.label.color = m.theme.textSecondary
 end sub
 
 ' MarkupList recycles item components while scrolling, so the same instance
@@ -45,11 +48,11 @@ sub updateAppearance()
     end if
 
     if focused or isActive
-        m.label.color = "0xFFFFFFFF"
+        m.label.color = m.theme.textPrimary
     else if kind = "action"
-        m.label.color = "0x8FB4FFFF" ' Search stands out as an action
+        m.label.color = m.theme.accentAction ' Search stands out as an action
     else
-        m.label.color = "0xC9CED8FF"
+        m.label.color = m.theme.textSecondary
     end if
     m.icon.blendColor = m.label.color
 end sub

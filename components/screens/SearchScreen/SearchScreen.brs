@@ -14,6 +14,14 @@ sub init()
     m.statusLabel = m.top.FindNode("statusLabel")
     m.debounce = m.top.FindNode("debounce")
 
+    ApplyThemeColors([
+        ["heading", "textPrimary"]
+        ["hint", "textTertiary"]
+        ["resultsTitle", "textPrimary"]
+        ["resultsSubtitle", "textTertiary"]
+        ["statusLabel", "textSecondary"]
+    ])
+
     m.RESULTS_PER_ROW = 6 ' TVMaze search returns up to 10 matches
     m.MIN_QUERY_LENGTH = 2
 

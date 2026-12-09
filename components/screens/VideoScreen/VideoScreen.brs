@@ -8,6 +8,10 @@
 sub init()
     m.video = m.top.FindNode("video")
     m.errorLabel = m.top.FindNode("errorLabel")
+    ApplyThemeColors([
+        ["background", "bgVideo"]
+        ["errorLabel", "textSecondary"]
+    ])
     m.video.ObserveField("state", "onVideoStateChanged")
 end sub
 

@@ -24,8 +24,9 @@ TVMaze Explorer: a Roku channel written in BrightScript with SceneGraph (Roku's 
   - Screens request navigation by setting their `navigationRequest` field.
   - `HomeScreen` has a genre `MarkupList` on the left (Search, All Shows, then the genres) and a `RowList` on the right with one row per genre, sorted A-Z. OK on a genre jumps to its row. The list is rebuilt from the rows, so they always match.
   - Card styles live in `utils/CardStyles.brs`: `default`, and `large` (2×) for Children, Family and Fantasy. Rows and items carry a `cardStyle` field; `HomeScreen` sets per-row `rowHeights`/`rowItemSize`/`rowItemSpacing` from it and `ShowCard` lays itself out from it. Every component that includes `ShowUtils.brs` must also include `CardStyles.brs`.
+  - Colors live only in `utils/Theme.brs` (`Theme()` keys such as `textPrimary`, `accentMeta`). Components include it and set colors in `init()` (`ApplyThemeColors` for labels); no `0xRRGGBBAA` literals or color attributes in component XML. Which key goes where: `.claude/skills/roku-ui-colors/SKILL.md`.
   - `widgets/` holds `GenreList`, `GenreListItem`, `ShowRow` (used by Search), `ShowCard` and `EpisodeListItem`.
-  - BrightScript names are case-insensitive, and every script included in a component shares one scope: a screen function must not share a name with a `ShowUtils.brs` or `CardStyles.brs` function, whatever the case.
+  - BrightScript names are case-insensitive, and every script included in a component shares one scope: a screen function must not share a name with a `ShowUtils.brs`, `CardStyles.brs` or `Theme.brs` function (`Theme`, `ApplyThemeColors`), whatever the case. A local variable named like a function (e.g. `theme`) is also avoided.
   - `SeriesScreen` loads a season's episodes when the season is focused, with a debounce timer and a per-page cache.
   - `tasks/ApiTask` does all network I/O to `https://api.tvmaze.com` on a Task thread.
   - `utils/ShowUtils.brs` holds shared helpers.

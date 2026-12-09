@@ -19,11 +19,12 @@
     <script type="text/brightscript" uri="pkg:/components/screens/SearchScreen/SearchScreen.brs" />
     <script type="text/brightscript" uri="pkg:/components/utils/ShowUtils.brs" />
     <script type="text/brightscript" uri="pkg:/components/utils/CardStyles.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/Theme.brs" />
 
     <children>
         <!-- Left panel: keyboard -->
-        <Label id="heading" translation="[70,40]" text="Search" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-        <Label id="hint" translation="[70,96]" width="500" text="Type a show name  ·  Back returns home" color="0x8A93A6FF">
+        <Label id="heading" translation="[70,40]" text="Search" font="font:LargeBoldSystemFont" />
+        <Label id="hint" translation="[70,96]" width="500" text="Type a show name  ·  Back returns home">
             <Font role="font" uri="font:SystemFontFile" size="22" />
         </Label>
         <!-- MiniKeyboard includes its own text box and accepts text from the
@@ -31,8 +32,8 @@
         <MiniKeyboard id="keyboard" translation="[60,200]" />
 
         <!-- Right panel: results -->
-        <Label id="resultsTitle" translation="[660,40]" width="1200" text="Results" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-        <Label id="resultsSubtitle" translation="[660,96]" width="1200" color="0x8A93A6FF">
+        <Label id="resultsTitle" translation="[660,40]" width="1200" text="Results" font="font:LargeBoldSystemFont" />
+        <Label id="resultsSubtitle" translation="[660,96]" width="1200">
             <Font role="font" uri="font:SystemFontFile" size="22" />
         </Label>
         <ShowRow id="results" translation="[660,170]" />
@@ -43,8 +44,7 @@
             horizAlign="center"
             vertAlign="center"
             wrap="true"
-            font="font:MediumSystemFont"
-            color="0xC9CED8FF" />
+            font="font:MediumSystemFont" />
 
         <!-- Debounce: search 600 ms after the viewer stops typing. -->
         <Timer id="debounce" duration="0.6" repeat="false" />

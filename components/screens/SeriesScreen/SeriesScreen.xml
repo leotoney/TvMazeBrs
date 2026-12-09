@@ -28,10 +28,11 @@
     <script type="text/brightscript" uri="pkg:/components/screens/SeriesScreen/SeriesScreen.brs" />
     <script type="text/brightscript" uri="pkg:/components/utils/ShowUtils.brs" />
     <script type="text/brightscript" uri="pkg:/components/utils/CardStyles.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/Theme.brs" />
 
     <children>
         <!-- Left half, top: thumbnail and details -->
-        <Rectangle id="posterFrame" translation="[80,60]" width="220" height="309" color="0x1C2230FF" />
+        <Rectangle id="posterFrame" translation="[80,60]" width="220" height="309" />
         <Poster id="poster"
             translation="[80,60]"
             width="220"
@@ -43,10 +44,10 @@
             failedBitmapUri="pkg:/images/placeholder.png" />
 
         <!-- A long title is cut off with an ellipsis on one line. -->
-        <Label id="title" translation="[330,56]" width="590" height="60" color="0xFFFFFFFF">
+        <Label id="title" translation="[330,56]" width="590" height="60">
             <Font role="font" uri="font:BoldSystemFontFile" size="40" />
         </Label>
-        <Label id="details" translation="[330,124]" width="590" wrap="true" maxLines="2" color="0xFFB020FF">
+        <Label id="details" translation="[330,124]" width="590" wrap="true" maxLines="2">
             <Font role="font" uri="font:SystemFontFile" size="22" />
         </Label>
         <Label id="summary"
@@ -55,13 +56,12 @@
             height="100"
             wrap="true"
             maxLines="3"
-            lineSpacing="4"
-            color="0xC9CED8FF">
+            lineSpacing="4">
             <Font role="font" uri="font:SystemFontFile" size="22" />
         </Label>
 
         <!-- Left half, bottom: seasons -->
-        <Label id="seasonsHeading" translation="[80,420]" width="560" text="Seasons" color="0x8A93A6FF">
+        <Label id="seasonsHeading" translation="[80,420]" width="560" text="Seasons">
             <Font role="font" uri="font:BoldSystemFontFile" size="26" />
         </Label>
         <!-- The footprint keeps the chosen season marked while the episode
@@ -73,11 +73,7 @@
             numRows="7"
             vertFocusAnimationStyle="floatingFocus"
             focusBitmapUri="pkg:/images/focus_pill.9.png"
-            focusBitmapBlendColor="0x2F6BFFFF"
             focusFootprintBitmapUri="pkg:/images/focus_pill.9.png"
-            focusFootprintBlendColor="0x262C3AFF"
-            color="0xC9CED8FF"
-            focusedColor="0xFFFFFFFF"
             visible="false">
             <Font role="font" uri="font:SystemFontFile" size="26" />
             <Font role="focusedFont" uri="font:BoldSystemFontFile" size="26" />
@@ -87,11 +83,10 @@
             width="800"
             wrap="true"
             font="font:MediumSystemFont"
-            color="0xC9CED8FF"
             visible="false" />
 
         <!-- Right half: episodes of the focused season, from the top -->
-        <Label id="episodesHeading" translation="[1000,60]" width="860" color="0x8A93A6FF">
+        <Label id="episodesHeading" translation="[1000,60]" width="860">
             <Font role="font" uri="font:BoldSystemFontFile" size="26" />
         </Label>
         <MarkupList id="episodeList"
@@ -104,15 +99,12 @@
             drawFocusFeedback="true"
             drawFocusFeedbackOnTop="false"
             focusBitmapUri="pkg:/images/focus_pill.9.png"
-            focusBitmapBlendColor="0x2F6BFFFF"
-            focusFootprintBitmapUri="pkg:/images/focus_pill.9.png"
-            focusFootprintBlendColor="0x00000000" />
+            focusFootprintBitmapUri="pkg:/images/focus_pill.9.png" />
         <Label id="episodeStatus"
             translation="[1000,110]"
             width="860"
             wrap="true"
             font="font:MediumSystemFont"
-            color="0xC9CED8FF"
             visible="false" />
 
         <!-- Waits for the viewer to settle on a season before requesting it. -->

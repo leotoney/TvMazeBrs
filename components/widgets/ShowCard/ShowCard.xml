@@ -35,9 +35,10 @@
 
     <script type="text/brightscript" uri="pkg:/components/widgets/ShowCard/ShowCard.brs" />
     <script type="text/brightscript" uri="pkg:/components/utils/CardStyles.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/Theme.brs" />
 
     <children>
-        <Rectangle id="frame" translation="[6,6]" width="160" height="225" color="0x1C2230FF" />
+        <Rectangle id="frame" translation="[6,6]" width="160" height="225" />
         <!-- loading/failedBitmapUri cover slow and broken image URLs.
              loadWidth/loadHeight decode the image at display size to save memory. -->
         <Poster id="poster"
@@ -58,15 +59,13 @@
         <Label id="title"
             translation="[6,244]"
             width="160"
-            height="28"
-            color="0xC9CED8FF">
+            height="28">
             <Font role="font" uri="font:BoldSystemFontFile" size="20" />
         </Label>
         <Label id="rating"
             translation="[6,272]"
             width="160"
-            height="24"
-            color="0xFFB020FF">
+            height="24">
             <Font role="font" uri="font:SystemFontFile" size="18" />
         </Label>
     </children>

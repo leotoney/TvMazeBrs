@@ -20,9 +20,10 @@
     </interface>
 
     <script type="text/brightscript" uri="pkg:/components/widgets/EpisodeListItem/EpisodeListItem.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/Theme.brs" />
 
     <children>
-        <Rectangle id="frame" translation="[12,8]" width="256" height="144" color="0x1C2230FF" />
+        <Rectangle id="frame" translation="[12,8]" width="256" height="144" />
         <Label id="noImage"
             translation="[12,8]"
             width="256"
@@ -30,7 +31,6 @@
             horizAlign="center"
             vertAlign="center"
             text="No image"
-            color="0x6B7385FF"
             visible="false">
             <Font role="font" uri="font:SystemFontFile" size="18" />
         </Label>
@@ -42,10 +42,10 @@
             loadHeight="144"
             loadDisplayMode="scaleToZoom" />
 
-        <Label id="title" translation="[292,18]" width="552" height="32" color="0xC9CED8FF">
+        <Label id="title" translation="[292,18]" width="552" height="32">
             <Font role="font" uri="font:BoldSystemFontFile" size="24" />
         </Label>
-        <Label id="details" translation="[292,54]" width="552" height="26" color="0xFFB020FF">
+        <Label id="details" translation="[292,54]" width="552" height="26">
             <Font role="font" uri="font:SystemFontFile" size="19" />
         </Label>
         <Label id="description"
@@ -53,8 +53,7 @@
             width="552"
             height="52"
             wrap="true"
-            maxLines="2"
-            color="0x8A93A6FF">
+            maxLines="2">
             <Font role="font" uri="font:SystemFontFile" size="19" />
         </Label>
     </children>

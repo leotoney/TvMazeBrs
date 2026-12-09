@@ -7,6 +7,11 @@ sub init()
     m.focusRing = m.top.FindNode("focusRing")
     m.frame = m.top.FindNode("frame")
     m.styleName = ""
+
+    m.theme = Theme() ' cached: updateFocus runs on every focus change
+    m.frame.color = m.theme.bgPlaceholder
+    m.title.color = m.theme.textSecondary
+    m.rating.color = m.theme.accentMeta
 end sub
 
 ' Sizes and places every child for a card style. RowList recycles cards
@@ -67,9 +72,9 @@ sub onItemContentChanged()
     m.title.text = content.title
     m.rating.text = content.ShortDescriptionLine1
     if content.ShortDescriptionLine1 = "Not rated"
-        m.rating.color = "0x6B7385FF"
+        m.rating.color = m.theme.textDisabled
     else
-        m.rating.color = "0xFFB020FF"
+        m.rating.color = m.theme.accentMeta
     end if
 end sub
 
@@ -86,8 +91,8 @@ sub updateFocus()
     m.focusRing.opacity = amount
 
     if amount > 0.5
-        m.title.color = "0xFFFFFFFF"
+        m.title.color = m.theme.textPrimary
     else
-        m.title.color = "0xC9CED8FF"
+        m.title.color = m.theme.textSecondary
     end if
 end sub

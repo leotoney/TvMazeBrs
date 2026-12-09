@@ -7,6 +7,7 @@
     itemSize (row width) after creation; the poster geometry stays fixed.
 -->
 <component name="ShowRow" extends="RowList">
+    <script type="text/brightscript" uri="pkg:/components/utils/Theme.brs" />
     <script type="text/brightscript">
     <![CDATA[
     sub init()
@@ -23,7 +24,7 @@
 
         m.top.showRowLabel = [true]
         m.top.rowLabelOffset = [[0, 8]]
-        m.top.rowLabelColor = "0x8A93A6FF"
+        m.top.rowLabelColor = Theme().textPrimary
         ' A Font node so the row label can use a custom size (fixed-size
         ' system font names ignore size).
         rowFont = CreateObject("roSGNode", "Font")

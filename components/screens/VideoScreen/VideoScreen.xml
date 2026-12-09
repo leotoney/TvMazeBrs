@@ -22,9 +22,10 @@
     </interface>
 
     <script type="text/brightscript" uri="pkg:/components/screens/VideoScreen/VideoScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/Theme.brs" />
 
     <children>
-        <Rectangle id="background" width="1920" height="1080" color="0x000000FF" />
+        <Rectangle id="background" width="1920" height="1080" />
         <Video id="video" width="1920" height="1080" />
         <Label id="errorLabel"
             translation="[160,440]"
@@ -34,7 +35,6 @@
             vertAlign="center"
             wrap="true"
             font="font:MediumSystemFont"
-            color="0xC9CED8FF"
             visible="false" />
     </children>
 </component>
