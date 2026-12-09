@@ -19,6 +19,14 @@ sub init()
     m.rows = m.top.FindNode("rows")
     m.statusLabel = m.top.FindNode("statusLabel")
 
+    ApplyThemeColors([
+        ["navPanel", "bgPanel"]
+        ["brand", "textPrimary"]
+        ["brandSub", "textTertiary"]
+        ["statusLabel", "textSecondary"]
+    ])
+    m.rows.rowLabelColor = Theme().textPrimary
+
     m.LOAD_MORE_WITHIN = 6 ' load the next page this many posters before a row ends
 
     m.activeGenreId = GenreAllId()

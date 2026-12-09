@@ -31,12 +31,13 @@
     <script type="text/brightscript" uri="pkg:/components/screens/HomeScreen/HomeScreen.brs" />
     <script type="text/brightscript" uri="pkg:/components/utils/ShowUtils.brs" />
     <script type="text/brightscript" uri="pkg:/components/utils/CardStyles.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils/Theme.brs" />
 
     <children>
         <!-- Left panel: brand + genre navigation -->
-        <Rectangle id="navPanel" width="460" height="1080" color="0x121722FF" />
-        <Label id="brand" translation="[60,40]" text="TVMaze" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-        <Label id="brandSub" translation="[60,96]" text="Explorer" color="0x8A93A6FF">
+        <Rectangle id="navPanel" width="460" height="1080" />
+        <Label id="brand" translation="[60,40]" text="TVMaze" font="font:LargeBoldSystemFont" />
+        <Label id="brandSub" translation="[60,96]" text="Explorer">
             <Font role="font" uri="font:SystemFontFile" size="22" />
         </Label>
         <GenreList id="genreList" translation="[60,180]" />
@@ -52,7 +53,6 @@
             numRows="4"
             showRowLabel="[true]"
             rowLabelOffset="[[0,10]]"
-            rowLabelColor="0xFFFFFFFF"
             rowFocusAnimationStyle="floatingFocus"
             vertFocusAnimationStyle="fixedFocus"
             drawFocusFeedback="false" />
@@ -65,7 +65,6 @@
             vertAlign="center"
             wrap="true"
             font="font:MediumSystemFont"
-            color="0xC9CED8FF"
             visible="false" />
     </children>
 </component>

@@ -30,6 +30,7 @@ components/
   utils/
     ShowUtils.brs               genre rows, genre list content, ContentNode builders, selection routing
     CardStyles.brs              card styles ("default", "large") and which genre uses which
+    Theme.brs                   color palette: the only place colors are defined
 images/                       placeholder, 9-patch focus bitmaps, search icon, channel icons, splash
 ```
 

@@ -29,6 +29,25 @@ sub init()
     m.episodeStatus = m.top.FindNode("episodeStatus")
     m.seasonDebounce = m.top.FindNode("seasonDebounce")
 
+    ApplyThemeColors([
+        ["posterFrame", "bgPlaceholder"]
+        ["title", "textPrimary"]
+        ["details", "accentMeta"]
+        ["summary", "textSecondary"]
+        ["seasonsHeading", "textTertiary"]
+        ["seasonList", "textSecondary"]
+        ["statusLabel", "textSecondary"]
+        ["episodesHeading", "textTertiary"]
+        ["episodeStatus", "textSecondary"]
+    ])
+    colors = Theme()
+    m.seasonList.focusedColor = colors.textPrimary
+    m.seasonList.focusBitmapBlendColor = colors.focusAccent
+    m.seasonList.focusFootprintBlendColor = colors.focusFootprint
+    m.episodeList.focusBitmapBlendColor = colors.focusAccent
+    ' No footprint: it would cover the episode thumbnails.
+    m.episodeList.focusFootprintBlendColor = colors.focusNone
+
     m.showId = ""
     m.seasons = []
     m.focusedSeason = -1

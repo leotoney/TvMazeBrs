@@ -6,6 +6,13 @@ sub init()
     m.title = m.top.FindNode("title")
     m.details = m.top.FindNode("details")
     m.description = m.top.FindNode("description")
+
+    m.theme = Theme() ' cached: updateFocus runs on every focus change
+    m.top.FindNode("frame").color = m.theme.bgPlaceholder
+    m.noImage.color = m.theme.textDisabled
+    m.details.color = m.theme.accentMeta
+    m.title.color = m.theme.textSecondary
+    m.description.color = m.theme.textTertiary
 end sub
 
 ' MarkupList recycles items while scrolling, so every field is set each time.
@@ -29,10 +36,10 @@ end sub
 
 sub updateFocus()
     if m.top.focusPercent > 0.5
-        m.title.color = "0xFFFFFFFF"
-        m.description.color = "0xE1E5EEFF"
+        m.title.color = m.theme.textPrimary
+        m.description.color = m.theme.textFocusedBody
     else
-        m.title.color = "0xC9CED8FF"
-        m.description.color = "0x8A93A6FF"
+        m.title.color = m.theme.textSecondary
+        m.description.color = m.theme.textTertiary
     end if
 end sub

@@ -9,6 +9,7 @@
     set in init().
 -->
 <component name="GenreList" extends="MarkupList">
+    <script type="text/brightscript" uri="pkg:/components/utils/Theme.brs" />
     <script type="text/brightscript">
     <![CDATA[
     sub init()
@@ -26,9 +27,9 @@
         m.top.drawFocusFeedback = true
         m.top.drawFocusFeedbackOnTop = false
         m.top.focusBitmapUri = "pkg:/images/focus_pill.9.png"
-        m.top.focusBitmapBlendColor = "0x2F6BFFFF"
+        m.top.focusBitmapBlendColor = Theme().focusAccent
         m.top.focusFootprintBitmapUri = "pkg:/images/focus_pill.9.png"
-        m.top.focusFootprintBlendColor = "0x262C3AFF"
+        m.top.focusFootprintBlendColor = Theme().focusFootprint
     end sub
     ]]>
     </script>
